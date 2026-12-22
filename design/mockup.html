@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA / digital product lab — макет</title>
+  <style>
+    :root {
+      --ink: #11162b;
+      --muted: #69708b;
+      --paper: #fbfbff;
+      --white: #ffffff;
+      --indigo: #3837b9;
+      --violet: #6a57f5;
+      --lime: #d9f86a;
+      --coral: #ff705d;
+      --line: #e6e7f0;
+      --dark: #13162e;
+      --shadow: 0 18px 60px rgba(30, 29, 90, .12);
+      --radius: 24px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Montserrat, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(var(--container), calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(32px, 4.5vw, 62px);
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
+    .section-lead { color: var(--muted); max-width: 590px; }
+    .spec {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 22px;
+      padding: 7px 11px;
+      border: 1px dashed rgba(56, 55, 185, .35);
+      border-radius: 999px;
+      color: var(--indigo);
+      background: rgba(255,255,255,.75);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .spec::before { content: "●"; color: var(--coral); }
+    .btn {
+      min-height: 50px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 800;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(217,248,106,.3); }
+    .btn--outline { border: 1px solid rgba(255,255,255,.55); background: transparent; color: var(--white); }
+    .btn--coral { background: var(--coral); color: var(--white); }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      width: 100%;
+      color: var(--white);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 82px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -.06em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--lime);
+      color: var(--ink);
+      transform: rotate(-8deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; }
+    .nav-links a { opacity: .8; transition: opacity .2s ease; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-item { position: relative; padding: 27px 0; }
+    .dropdown {
+      position: absolute;
+      left: -16px;
+      top: 68px;
+      display: grid;
+      gap: 10px;
+      width: 190px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      background: rgba(19,22,46,.95);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .nav-item:hover .dropdown,
+    .nav-item:focus-within .dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--white); font-size: 28px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 700px;
+      color: var(--white);
+      background: var(--dark);
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .32;
+    }
+    .hero::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217,248,106,.22), transparent 30%),
+        linear-gradient(110deg, #10142c 8%, rgba(25,25,67,.8) 54%, rgba(56,55,185,.5));
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; align-items: end; min-height: 700px; padding: 145px 0 90px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: end; }
+    .hero h1 { max-width: 720px; margin: 20px 0 22px; font-size: clamp(52px, 7vw, 96px); line-height: .88; letter-spacing: -.075em; }
+    .hero p { max-width: 520px; margin: 0 0 32px; color: rgba(255,255,255,.72); font-size: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .metric {
+      padding: 21px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+    .metric strong { display: block; color: var(--lime); font-size: 32px; }
+    .metric span { color: rgba(255,255,255,.68); font-size: 12px; }
+
+    section { padding: 110px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 48px; }
+
+    .competencies { background: var(--white); }
+    .competency-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .competency {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .competency:hover { transform: translateY(-5px); border-color: var(--violet); }
+    .icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      margin-bottom: 25px;
+      place-items: center;
+      border-radius: 13px;
+      background: #eef0ff;
+      color: var(--indigo);
+      font-size: 20px;
+    }
+    .competency h3 { margin: 0 0 7px; font-size: 17px; }
+    .competency p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .services { background: #f2f2ff; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ink); }
+    .service-card { min-height: 238px; padding: 24px; background: var(--white); }
+    .service-card:nth-child(3n) { background: var(--lime); }
+    .service-card:nth-child(4n) { background: var(--coral); color: var(--white); }
+    .service-card b { display: block; margin-bottom: 43px; color: var(--coral); font-size: 12px; }
+    .service-card:nth-child(3n) b, .service-card:nth-child(4n) b { color: inherit; }
+    .service-card h3 { max-width: 180px; margin: 0 0 12px; font-size: 22px; line-height: 1; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .service-card:nth-child(3n) p, .service-card:nth-child(4n) p { color: rgba(17,22,43,.72); }
+
+    .expertise { overflow: hidden; color: var(--white); background: var(--dark); }
+    .expertise-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 80px; align-items: center; }
+    .expertise .section-title { color: var(--white); }
+    .expertise .section-lead { color: rgba(255,255,255,.66); }
+    .dashboard {
+      position: relative;
+      min-height: 340px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #24295a, #15172f);
+      box-shadow: 0 30px 80px rgba(0,0,0,.28);
+      transform: rotate(2deg);
+    }
+    .dashboard-top { display: flex; justify-content: space-between; color: rgba(255,255,255,.6); font-size: 12px; }
+    .chart { display: flex; align-items: end; gap: 10px; height: 175px; margin-top: 35px; }
+    .bar { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(var(--lime), var(--violet)); }
+    .bar:nth-child(1) { height: 42%; } .bar:nth-child(2) { height: 65%; }
+    .bar:nth-child(3) { height: 52%; } .bar:nth-child(4) { height: 80%; }
+    .bar:nth-child(5) { height: 70%; } .bar:nth-child(6) { height: 96%; }
+    .dashboard-badge { position: absolute; right: 20px; bottom: 20px; padding: 12px 15px; border-radius: 13px; background: var(--coral); font-weight: 800; }
+
+    .pricing { background: var(--white); }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+    .price-card { padding: 31px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    .price-card.featured { margin-top: -18px; border-color: var(--violet); background: var(--indigo); color: var(--white); box-shadow: var(--shadow); }
+    .price-card h3 { margin: 0 0 15px; font-size: 23px; }
+    .price { margin: 30px 0; font-size: 39px; font-weight: 900; letter-spacing: -.06em; }
+    .price small { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+    .featured .price small { color: rgba(255,255,255,.65); }
+    .price-card ul { min-height: 176px; margin: 0 0 25px; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
+    .featured ul { color: rgba(255,255,255,.75); }
+    .price-card li { margin: 12px 0; }
+    .price-card li::before { content: "✓"; margin-right: 8px; color: var(--coral); font-weight: 900; }
+    .featured li::before { color: var(--lime); }
+    .price-card .btn { width: 100%; }
+
+    .facts { background: var(--lime); }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .fact { border-top: 2px solid var(--ink); padding-top: 20px; }
+    .fact strong { display: block; margin-bottom: 10px; font-size: 64px; letter-spacing: -.08em; }
+    .fact h3 { margin: 0 0 6px; font-size: 21px; }
+    .fact p { margin: 0; color: rgba(17,22,43,.68); }
+
+    .team { background: var(--paper); }
+    .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .person { overflow: hidden; border-radius: 16px; background: var(--white); }
+    .person-avatar {
+      display: grid;
+      height: 200px;
+      place-items: center;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--violet), var(--coral));
+      font-size: 45px;
+      font-weight: 900;
+    }
+    .person:nth-child(2) .person-avatar { background: linear-gradient(135deg, var(--indigo), var(--lime)); color: var(--ink); }
+    .person:nth-child(3) .person-avatar { background: linear-gradient(135deg, var(--coral), #ffc46b); color: var(--ink); }
+    .person:nth-child(4) .person-avatar { background: linear-gradient(135deg, #75d4c9, var(--indigo)); }
+    .person:nth-child(5) .person-avatar { background: linear-gradient(135deg, #f2b6ff, var(--violet)); }
+    .person-info { padding: 17px; }
+    .person-info b { display: block; margin-bottom: 5px; }
+    .person-info span { color: var(--muted); font-size: 12px; }
+
+    .cases { background: var(--white); }
+    .case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .case { position: relative; display: flex; min-height: 220px; flex-direction: column; justify-content: end; overflow: hidden; padding: 22px; border-radius: 18px; color: var(--white); background: var(--indigo); }
+    .case::before { position: absolute; inset: 0; content: ""; background: radial-gradient(circle at 72% 22%, var(--lime), transparent 22%), linear-gradient(145deg, transparent, rgba(0,0,0,.45)); opacity: .65; }
+    .case:nth-child(2) { grid-column: span 2; background: var(--coral); }
+    .case:nth-child(3) { background: var(--dark); }
+    .case:nth-child(4) { background: #8c6cff; }
+    .case > * { position: relative; z-index: 1; }
+    .case b { margin-bottom: 11px; color: var(--lime); font-size: 12px; }
+    .case h3 { max-width: 260px; margin: 0; font-size: 24px; line-height: 1; }
+
+    .reviews { background: #f2f2ff; }
+    .review-shell { display: grid; grid-template-columns: 1fr 180px; gap: 50px; align-items: center; padding: 48px; border-radius: 25px; background: var(--white); box-shadow: var(--shadow); }
+    .review-quote { margin: 0 0 25px; font-size: clamp(24px, 3vw, 40px); line-height: 1.08; letter-spacing: -.04em; }
+    .review-author { color: var(--muted); }
+    .review-controls { display: flex; align-items: center; justify-content: center; gap: 15px; }
+    .round-btn { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); }
+
+    .clients { padding-top: 70px; padding-bottom: 70px; background: var(--white); }
+    .client-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .client-logo { display: grid; min-height: 72px; place-items: center; border: 1px solid var(--line); color: #9b9fb5; font-weight: 900; letter-spacing: -.04em; }
+
+    .faq { background: var(--paper); }
+    .faq-list { max-width: 900px; margin: 0 auto; }
+    .faq-item { border-top: 1px solid var(--ink); }
+    .faq-item:last-child { border-bottom: 1px solid var(--ink); }
+    .faq-item summary { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0; cursor: pointer; font-weight: 800; }
+    .faq-item summary::after { content: "+"; color: var(--coral); font-size: 22px; }
+    .faq-item p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
+
+    .contact { color: var(--white); background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: start; }
+    .contact .section-title { color: var(--white); }
+    .contact .section-lead { color: rgba(255,255,255,.65); }
+    .contact-form { display: grid; gap: 12px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      outline: none;
+      padding: 16px;
+      color: var(--white);
+      background: rgba(255,255,255,.06);
+    }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    .contact-form label { color: rgba(255,255,255,.65); font-size: 12px; }
+
+    .site-footer { padding: 28px 0; color: rgba(255,255,255,.65); background: #0d1022; font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+
+    .modal-close { float:right; border:0; background:none; color:inherit; font-size:28px }
+  </style>
+  <link rel="stylesheet" href="nova.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-mark"></span>NOVA</a>
+      
+      <nav class="nav-links" id="menu" aria-label="Разделы">
+        <span class="spec">О4 · Д6 / О5 · Д7 — меню</span>
+        <div class="nav-item"><button aria-expanded="false">Услуги ⌄</button>
+          <div class="dropdown"><a href="#skills">Исследования</a><a href="#services">Проектирование</a><a href="#expert">Разработка</a><a href="#plans">Поддержка</a></div>
+        </div>
+        <a href="#plans">Тарифы</a>
+        <div class="nav-item"><button aria-expanded="false">Студия ⌄</button>
+          <div class="dropdown"><a href="#team">Команда</a><a href="#reviews">Отзывы</a><a href="#clients">Клиенты</a></div>
+        </div>
+        <a href="#cases">Кейсы</a><a href="#faq">FAQ</a><a href="#contact">Контакты</a>
+      </nav>
+      
+      <button class="btn" data-open-modal>Связь с нами ↗</button>
+      <button class="menu-toggle" aria-label="Меню" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  
+  <section class="hero" id="top">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="../public/assets/video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-inner container">
+      <div class="hero-grid">
+        <div>
+          <span class="spec">О1–О3 · О6 / Видео и Montserrat</span>
+          <div class="eyebrow">Студия цифровых продуктов</div>
+          <h1>Создаём сайты<br>и <em>приложения</em></h1>
+          <p>Изучаем привычки людей и проектируем сервисы для покупок, учёбы и поездок.</p>
+          <div class="hero-actions"><a class="btn" href="#plans">Смотреть тарифы ↓</a><a href="#cases">Наши кейсы ↗</a></div>
+        </div>
+        <div class="showcase">
+          <svg class="orbit" viewBox="-300 -190 600 380" aria-hidden="true">
+            <defs><linearGradient id="wave" x2="1" y2="1"><stop stop-color="#dcf"/><stop offset=".4" stop-color="#9073ff"/><stop offset=".7" stop-color="#4c37f9"/><stop offset="1" stop-color="#ff897a"/></linearGradient></defs>
+            <g fill="none" stroke="url(#wave)" stroke-width="1.6" transform="rotate(-22)"></g>
+          </svg>
+          <div class="hero-metrics">
+            <div class="metric"><strong>42</strong><span>запуска</span></div>
+            <div class="metric"><strong>11</strong><span>отраслей</span></div>
+            <div class="metric"><strong>4,9/5</strong><span>оценка клиентов</span></div>
+            <div class="metric"><strong>8 лет</strong><span>в дизайне</span></div>
+            <div class="metric"><strong>18 дней</strong><span>до прототипа</span></div>
+            <div class="metric"><strong>87%</strong><span>возвращаются</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="competencies" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="spec">О1 · О2 / 8 компетенций</span>
+          <h2 class="section-title">Что мы умеем</h2>
+        </div>
+        <p class="section-lead">Дизайнеры и разработчики вместе ведут проект от первого интервью до запуска.</p>
+      </div>
+      <div class="competency-grid">
+        <article class="competency"><div class="icon">⌁</div><h3>Исследования</h3><p>Понимаем задачу, рынок и настоящие потребности пользователей.</p></article>
+        <article class="competency"><div class="icon">◌</div><h3>Стратегия</h3><p>Собираем ясную продуктовую модель и план роста.</p></article>
+        <article class="competency"><div class="icon">✦</div><h3>UX-сценарии</h3><p>Убираем лишние шаги и делаем сложное понятным.</p></article>
+        <article class="competency"><div class="icon">▦</div><h3>UI-система</h3><p>Строим визуальный язык, который легко масштабировать.</p></article>
+        <article class="competency"><div class="icon">↗</div><h3>Прототипы</h3><p>Проверяем решения до дорогой разработки.</p></article>
+        <article class="competency"><div class="icon">⌘</div><h3>Frontend</h3><p>Переводим дизайн в быстрые и аккуратные интерфейсы.</p></article>
+        <article class="competency"><div class="icon">◫</div><h3>Аналитика</h3><p>Смотрим на результат после релиза, а не только на макет.</p></article>
+        <article class="competency"><div class="icon">↻</div><h3>Поддержка</h3><p>Развиваем продукт итерациями после запуска.</p></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="spec">О1 · О2 / 8 этапов проекта</span><h2 class="section-title">Как проходит проект</h2></div>
+        <p class="section-lead">Восемь этапов на примере сервиса доставки.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><b>01 / 08</b><h3>Интервью</h3><p>Спрашиваем, почему люди бросают корзину.</p></article>
+        <article class="service-card"><b>02 / 08</b><h3>Аналитика</h3><p>Смотрим, на каком шаге уходит больше всего покупателей.</p></article>
+        <article class="service-card"><b>03 / 08</b><h3>Сценарий</h3><p>Сокращаем путь от выбора блюда до оплаты.</p></article>
+        <article class="service-card"><b>04 / 08</b><h3>Прототип</h3><p>Собираем экраны заказа и отслеживания курьера.</p></article>
+        <article class="service-card"><b>05 / 08</b><h3>Тесты</h3><p>Просим покупателей оформить заказ без подсказок.</p></article>
+        <article class="service-card"><b>06 / 08</b><h3>Дизайн</h3><p>Рисуем карточки блюд, карту и экран оплаты.</p></article>
+        <article class="service-card"><b>07 / 08</b><h3>Разработка</h3><p>Подключаем каталог, геолокацию и оплату.</p></article>
+        <article class="service-card"><b>08 / 08</b><h3>Запуск</h3><p>Сравниваем долю оплаченных заказов до и после обновления.</p></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="expertise" id="expert">
+    <div class="container expertise-grid">
+      <div>
+        <span class="spec">О1 · О2 / Аналитика и иллюстрация</span>
+        <h2 class="section-title">Что изменилось после запуска</h2>
+        <p class="section-lead">Сравнили первые шесть недель с прошлым периодом. Покупатели чаще завершают заказ и реже звонят в поддержку.</p><div class="results"><span>−2 шага до оплаты</span><span>−16% звонков</span><span>+21% повторных заказов</span><span>4,8 из 5 в отзывах</span></div><p></p>
+        <a class="btn btn--coral" href="#contact">Получить консультацию</a>
+      </div>
+      <div class="dashboard" aria-label="Декоративный макет аналитической панели">
+        <div class="dashboard-top"><span>NOVA / analytics</span><span>live ●</span></div>
+        <div class="chart"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+        <div class="dashboard-badge">+38% конверсия</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="pricing" id="plans">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="spec">О1 · О2 / Тарифы · Д1 — диалог</span><h2 class="section-title">Тарифы</h2></div>
+        <p class="section-lead">Выберите формат работы под свой этап запуска.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card"><h3>Pulse</h3><p>Для проверки одной идеи.</p><div class="price">45 000 ₽ <small>/ спринт</small></div><ul><li>Интервью с командой</li><li>Карта продукта</li><li>Кликабельный прототип</li></ul><button class="btn btn--outline" style="color:var(--ink);border-color:var(--ink)">Выбрать Pulse</button></article>
+        <article class="price-card featured"><h3>Orbit</h3><p>Для запуска нового сервиса.</p><div class="price">180 000 ₽ <small>/ месяц</small></div><ul><li>Стратегия и UX</li><li>UI-система</li><li>Frontend-разработка</li></ul><button class="btn">Выбрать Orbit</button></article>
+        <article class="price-card"><h3>Galaxy</h3><p>Для постоянного развития.</p><div class="price">от 320 000 ₽ <small>/ месяц</small></div><ul><li>Выделенная команда</li><li>Аналитика и гипотезы</li><li>Поддержка после релиза</li></ul><button class="btn btn--outline" style="color:var(--ink);border-color:var(--ink)">Обсудить Galaxy</button></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="facts">
+    <div class="container">
+      <span class="spec">О1 · О2 / Сроки трёх задач</span><h2 class="section-title">Сколько времени займёт работа?</h2>
+      <div class="facts-grid">
+        <article class="fact"><strong>от 3 дней</strong><h3>Аудит интерфейса</h3></article>
+        <article class="fact"><strong>от 2 недель</strong><h3>Тестовый прототип</h3></article>
+        <article class="fact"><strong>от 2 месяцев</strong><h3>Первая версия сервиса</h3></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-head"><div><span class="spec">О1 · О2 / Команда</span><h2 class="section-title">Команда NOVA</h2></div><p class="section-lead">На созвонах вы общаетесь напрямую с авторами проекта.</p></div>
+      <div class="team-grid">
+        <article class="person"><div class="person-avatar">AK</div><div class="person-info"><b>Аня Котова</b><span>Product lead</span></div></article>
+        <article class="person"><div class="person-avatar">МР</div><div class="person-info"><b>Макс Романов</b><span>Art director</span></div></article>
+        <article class="person"><div class="person-avatar">ЕВ</div><div class="person-info"><b>Егор Власов</b><span>Frontend engineer</span></div></article>
+        <article class="person"><div class="person-avatar">ИС</div><div class="person-info"><b>Ира Смирнова</b><span>UX researcher</span></div></article>
+        <article class="person"><div class="person-avatar">НЛ</div><div class="person-info"><b>Никита Ли</b><span>Project manager</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="cases" id="cases">
+    <div class="container">
+      <div class="section-head"><div><span class="spec">О1 · О2 / Сетка кейсов</span><h2 class="section-title">Последние кейсы</h2></div><p class="section-lead">Пять сервисов для повседневных задач.</p></div>
+      <div class="case-grid">
+        <article class="case"><b>Fintech / 2026</b><h3>Кошелёк без лишних слов</h3></article>
+        <article class="case"><b>Retail / 2026</b><h3>Новый сценарий покупки за 3 шага</h3></article>
+        <article class="case"><b>Edtech / 2025</b><h3>Учиться в своём ритме</h3></article>
+        <article class="case"><b>Mobility / 2025</b><h3>Город, который подсказывает</h3></article>
+        <article class="case"><b>Музыка / 2025</b><h3>Плейлист на двоих</h3></article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head"><div><span class="spec">О1 · О2 / Слайдер отзывов · с. 1</span><h2 class="section-title">Отзывы</h2></div></div>
+      <div class="review-shell">
+        <div><blockquote class="review-quote">«Раньше мы подтверждали каждый заказ по телефону. Теперь покупатели сами выбирают время доставки, а мы успеваем собрать вдвое больше заказов».</blockquote><div class="review-author">Марина Белова · CEO, Lumen</div></div>
+        <div class="review-controls"><button class="round-btn" aria-label="Предыдущий отзыв">←</button><span>01 / 04</span><button class="round-btn" aria-label="Следующий отзыв">→</button></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="clients" id="clients">
+    <div class="container"><span class="spec">О1 · О2 / Два ряда клиентов</span><h2 class="section-title">Наши клиенты</h2><div class="client-row"><div class="client-logo">LUMEN</div><div class="client-logo">MOTION</div><div class="client-logo">KITE</div><div class="client-logo">NORTH</div><div class="client-logo">SORA</div><div class="client-logo">MINT</div></div><div class="client-row"><div>noto.</div><div>BEAT</div><div>takt</div><div>QUIZ</div><div>Velo</div><div>form/</div></div></div>
+  </section>
+
+  
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head"><div><span class="spec">О1 · О2 / FAQ · аккордеон</span><h2 class="section-title">Частые вопросы</h2></div></div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>С чего начинается работа?</summary><p>С короткого созвона и фиксации задачи: что хотим изменить, для кого и как поймём, что получилось.</p></details>
+        <details class="faq-item"><summary>Можно начать с небольшого этапа?</summary><p>Да. Для этого подходит Pulse — отдельный исследовательский или прототипный спринт.</p></details>
+        <details class="faq-item"><summary>Вы подключаетесь к разработке?</summary><p>Да, можем передать макеты или собрать frontend-команду под запуск.</p></details>
+        <details class="faq-item"><summary>Как быстро можно увидеть первый результат?</summary><p>Обычно первый рабочий прототип появляется через 2–3 недели после старта.</p></details>
+        <details class="faq-item"><summary>Работаете ли вы удалённо?</summary><p>Да, проводим встречи онлайн и обсуждаем макеты в общем чате.</p></details>
+        <details class="faq-item"><summary>Кто будет вести проект?</summary><p>Менеджер и ведущий дизайнер.</p></details>
+        <details class="faq-item"><summary>Как согласуем макеты?</summary><p>Показываем прототип на встрече и вместе разбираем комментарии.</p></details>
+        <details class="faq-item"><summary>Как часто вы показываете результат?</summary><p>Каждую пятницу проводим демонстрацию.</p></details>
+        <details class="faq-item"><summary>Вы подписываете соглашение о конфиденциальности?</summary><p>Да, до передачи материалов.</p></details>
+        <details class="faq-item"><summary>Можете обновить готовый сайт?</summary><p>Да, начнём с аудита и составим список изменений.</p></details>
+        <details class="faq-item"><summary>Что я получу после запуска?</summary><p>Исходники, макеты и инструкцию по работе с сайтом.</p></details>
+        <details class="faq-item"><summary>Есть ли поддержка после релиза?</summary><p>Да, для регулярных обновлений подойдёт тариф Galaxy.</p></details>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div><span class="spec">О1 · О2 / Форма без перезагрузки · с. 1, Д4</span><h2 class="section-title">Расскажите, что нужно запустить.</h2><p class="section-lead">Ответим в течение рабочего дня.</p><h3>+7 000 000-00-00<br>hello@nova-lab.example</h3></div>
+      <div class="form-slot"></div>
+    </div>
+  </section>
+
+  
+  <footer class="site-footer">
+    <div class="container"><span class="spec">О1 · О2 / Подвал и соцсети</span></div><div class="container footer-row"><span>© 2026 NOVA/ digital product lab</span><span>hello@nova-lab.example</span><span>Telegram · Behance · VK</span></div>
+  </footer>
+
+  
+  <dialog id="popup">
+    <button class="modal-close" aria-label="Закрыть">×</button>
+    <span class="spec">Д1–Д5 / Диалог и черновик</span>
+    <h2>Связь с нами</h2>
+    <div class="form-slot"></div>
+  </dialog>
+  <template id="fields">
+    <form class="contact-form">
+      <label>Имя<input placeholder="Ваше имя" required></label>
+      <label>Телефон<input type="tel" placeholder="+7 000 000-00-00" required></label>
+      <label>Электронная почта<input type="email" placeholder="name@example.com" required></label>
+      <label>Задача<textarea placeholder="Что хотите запустить?"></textarea></label>
+      <label><input type="checkbox" required> Согласен на обработку персональных данных</label>
+      <label class="captcha"><input type="checkbox"> Я не робот <small>Проверка</small></label>
+      <button class="btn" type="button" disabled>Отправить заявку</button>
+      <small>Макет · данные не отправляются</small>
+      
+      <details class="spec states"><summary>Д2 · Д4 · Д8 · Д9 / Состояния формы</summary>
+        <p>Проверка: укажите корректную почту.</p><button type="button" disabled>◌ Отправляем…</button>
+        <p>Не удалось отправить. Попробуйте ещё раз.</p><p>Заявка получена. Спасибо!</p>
+      </details>
+    </form>
+  </template>
+  <aside class="tools"><button id="notes" aria-pressed="true">Скрыть ТЗ</button><button id="guide">Все пункты ТЗ</button></aside>
+  <dialog id="key">
+    <button class="modal-close" aria-label="Закрыть">×</button>
+    <h2>Макет NOVA / карта ТЗ</h2>
+    <p>Drupal-coder — только пример расположения и сложности. Номера условные, по порядку критериев на с. 2. Это план реализации, не отчёт о сдаче. Названия, метрики и контакты вымышлены.</p>
+    <h3>Обязательная часть · 100 баллов</h3>
+    <ol>
+      <li>О1 · 20 — все блоки. На с. 1 также указаны слайдер и отправка нижней формы через JS на сервис из предыдущего задания без перезагрузки.</li>
+      <li>О2 · 20 — мобильная версия, вёрстка от смартфона к компьютеру (mobile-first).</li>
+      <li>О3 · 10 — видеошапка из video.mp4.</li>
+      <li>О4 · 10 — подменю при наведении.</li>
+      <li>О5 · 10 — раскрывающееся меню телефона.</li>
+      <li>О6 · 10 — локальные шрифты Montserrat.</li>
+      <li>О7 · до 10 — стандарты HTML и JavaScript.</li>
+      <li>О8 · до 10 — validator.w3.org без ошибок, JSLint без ошибок и предупреждений.</li>
+    </ol>
+    <h3>Дополнительная часть · 260 баллов</h3>
+    <ol>
+      <li>Д1 · 100 — Vue: по кнопке «Связь с нами» открывается та же форма с проверкой полей и отправкой. Черновик — LocalStorage (с. 1).</li>
+      <li>Д2 · 40 — Pinia: состояние окна, блокировка, анимации и ошибки.</li>
+      <li>Д3 · 40 — Vue Router + History API: URL диалога и закрытие по «Назад».</li>
+      <li>Д4 · 20 — fetch на сервис форм из прошлого задания.</li>
+      <li>Д5 · 20 — requestAnimationFrame для открытия и закрытия от нажатой кнопки.</li>
+      <li>Д6 · 10 — CSS-переходы меню компьютера.</li>
+      <li>Д7 · 10 — анимация мобильного меню через JS-библиотеку.</li>
+      <li>Д8 · 10 — блокировка кнопки и индикатор отправки.</li>
+      <li>Д9 · 10 — сообщение об ошибке и повторная попытка.</li>
+    </ol>
+    <h3>Условия сдачи · с. 1–3</h3>
+    <p>Основная часть — одному или вдвоём до зачётной недели (ориентир до 10 часов). Дополнительная — только 2–3 человека, показать коммиты Git. Срок — до консультации по экзамену или конца сессии, если экзамена нет.</p>
+    <p>Подготовить собственные исходные макеты на защиту. Проверить точность в актуальном Chrome или Firefox. Опубликовать статическую сборку для разработки с картами исходников. Каждому участнику отправить в Moodle ссылку и состав команды. После оценки снять сайт с публикации.</p>
+    <p>Методичка: лекции 6–9 и 10–13, документация Vue, примеры RAF и CSS из архива. В расхождениях PNG приоритетнее Figma.</p>
+  </dialog>
+  <script src="preview.js"></script>
+</body>
+</html>
